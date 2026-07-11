@@ -1,0 +1,48 @@
+[package]
+name = "filtlong"
+kind = "tool"
+version = "0.3.1"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/filtlong"
+
+[command]
+name = "taf-filtlong"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/filtlong:0.3.1-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["long-read", "quality-control", "filtering", "nanopore", "pacbio"]
+keywords = ["Filtlong", "long reads", "Nanopore", "PacBio", "FASTQ", "FASTA", "quality filtering", "read trimming", "read splitting"]
+description = "Filtlong 0.3.1 long-read quality filtering runtime for Nanopore and PacBio FASTQ/FASTA workflows."
+
+[upstream]
+name = "Filtlong"
+type = "github"
+repo = "rrwick/Filtlong"
+homepage = "https://github.com/rrwick/Filtlong"
+manual = "https://github.com/rrwick/Filtlong#readme"
+release_url = "https://github.com/rrwick/Filtlong/tree/v0.3.1"
+downloads = "https://github.com/rrwick/Filtlong/archive/refs/tags/v0.3.1.tar.gz"
+version = "0.3.1"
+license = "GPL-3.0-or-later"
+citation = "No dedicated paper or formal citation is listed in the upstream Filtlong README; cite the upstream GitHub project when needed."
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 180
+exist = ["filtlong", "gzip", "grep", "ldd", "sh"]
+test = ["grep -F 'source_sha256=09b43a0c9e2c6b40cd29e3025de8ff39302c0b5eabbf660a47c9c26bdf9dd35e' /opt/filtlong/share/doc/filtlong/source.txt >/dev/null", "filtlong --version 2>&1 | grep -Fx 'Filtlong v0.3.1' >/dev/null && filtlong --help 2>&1 | grep -F -- '--target_bases' >/dev/null && filtlong --help 2>&1 | grep -F -- '--assembly' >/dev/null && filtlong --help 2>&1 | grep -F -- '--version' >/dev/null", "ldd \"$(command -v filtlong)\" > /tmp/taf-filtlong-ldd.txt 2>&1 || true; if grep -F 'not found' /tmp/taf-filtlong-ldd.txt; then exit 1; fi", "/opt/filtlong/share/testdata/filtlong-smoke.sh /tmp/taf-filtlong-index-smoke-$$"]
