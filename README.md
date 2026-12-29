@@ -1,53 +1,37 @@
-# filtlong
+# Filtlong
 
-TAFFISH tool app for [Filtlong](https://github.com/rrwick/Filtlong), a
-command-line tool for filtering Nanopore and PacBio long reads by read length,
-FASTQ quality, and optional reference-based k-mer evidence.
+Filtlong filters Nanopore and PacBio reads by length and quality.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- App name: `filtlong`
-- Command: `taf-filtlong`
-- TAFFISH version: `0.3.1-r1`
-- App kind: `tool`
-- Container image: `ghcr.io/taffish/filtlong:0.3.1-r1`
-- Upstream: `rrwick/Filtlong` tag `v0.3.1`
-- Runtime source: official GitHub tag source archive, built with `g++` and zlib
-- Upstream runtime version: `Filtlong v0.3.1`
-- Upstream license: `GPL-3.0-or-later`
-- TAFFISH wrapper license: `Apache-2.0`
+**TAFFISH Tool** · `filtlong` · `0.3.1-r1` · [Upstream](https://github.com/rrwick/Filtlong) · [TAFFISH Hub](https://taffish.github.io/en/apps/filtlong/0.3.1-r1/)
 
-## What Is Packaged
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-- `filtlong`: upstream CLI built from the official `v0.3.1` source tag.
-- Upstream README and GPL license under `/opt/filtlong/share/doc/filtlong`.
-- Runtime libraries needed by the executable: libstdc++ and zlib.
-- `gzip` for common compressed FASTQ workflows and smoke coverage.
-- A tiny offline smoke fixture at
-  `/opt/filtlong/share/testdata/filtlong-smoke.sh`.
+## Installation
 
-The Dockerfile verifies the upstream source archive with SHA256:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-```text
-09b43a0c9e2c6b40cd29e3025de8ff39302c0b5eabbf660a47c9c26bdf9dd35e
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install filtlong 0.3.1-r1
 ```
 
-## Scope
+## Quick Start
 
-This app exposes the Filtlong CLI, including:
+Start with long reads in `reads.fastq.gz`. Choose a fresh `filtered.fastq` path because shell redirection replaces existing files.
 
-- FASTQ long-read filtering by length, mean quality, and window quality
-- output limiting with `--target_bases` and `--keep_percent`
-- optional assembly reference scoring with `--assembly`
-- optional short-read reference scoring with `--short_1` and `--short_2`
-- read trimming and splitting with `--trim` and `--split`
-- unit suffixes for length-like arguments: `k`, `kb`, `m`, `mb`, `g`, `gb`
+```sh
+taf-filtlong-v0.3.1-r1 filtlong --min_length 1kb reads.fastq.gz > filtered.fastq
+```
 
-This app does not bundle input reads, reference assemblies, short-read
-references, basecallers, aligners, plotting notebooks, QC dashboards, or
-downstream reports. It is a CLI runtime, not a long-read workflow.
+Check `filtered.fastq` for the reads retained by the 1 kb minimum length filter.
 
-## Basic Usage
+## Usage
+
+### Basic Usage
 
 Show upstream version and help:
 
@@ -89,7 +73,7 @@ taf-filtlong filtlong \
   reads.fastq.gz > filtered.fastq
 ```
 
-## Command-Mode Notes
+### Command-Mode Notes
 
 This is a thin TAFFISH wrapper:
 
@@ -111,7 +95,15 @@ taf-filtlong -- --help
 taf-filtlong -- --version
 ```
 
-## Inputs And Outputs
+### TAFFISH help
+
+```sh
+taf-filtlong-v0.3.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/filtlong/0.3.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
 
 Common inputs:
 
@@ -130,7 +122,73 @@ Diagnostic output:
 - Progress, scoring messages, and `--verbose` read details are written to
   stderr.
 
-## Runtime Boundaries
+## Technical Details
+
+Release: [v0.3.1-r1](https://github.com/taffish/filtlong/tree/v0.3.1-r1) · [Package manifest](https://github.com/taffish/filtlong/blob/acd149e0a9f749d255ffdecb2f8d08fed71586a9/taffish.toml) · Image: `ghcr.io/taffish/filtlong:0.3.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH tool app for [Filtlong](https://github.com/rrwick/Filtlong), a
+command-line tool for filtering Nanopore and PacBio long reads by read length,
+FASTQ quality, and optional reference-based k-mer evidence.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- App name: `filtlong`
+- Command: `taf-filtlong`
+- TAFFISH version: `0.3.1-r1`
+- App kind: `tool`
+- Container image: `ghcr.io/taffish/filtlong:0.3.1-r1`
+- Upstream: `rrwick/Filtlong` tag `v0.3.1`
+- Runtime source: official GitHub tag source archive, built with `g++` and zlib
+- Upstream runtime version: `Filtlong v0.3.1`
+- Upstream license: `GPL-3.0-or-later`
+- TAFFISH wrapper license: `Apache-2.0`
+
+</details>
+
+<details>
+<summary>What Is Packaged</summary>
+
+- `filtlong`: upstream CLI built from the official `v0.3.1` source tag.
+- Upstream README and GPL license under `/opt/filtlong/share/doc/filtlong`.
+- Runtime libraries needed by the executable: libstdc++ and zlib.
+- `gzip` for common compressed FASTQ workflows and smoke coverage.
+- A tiny offline smoke fixture at
+  `/opt/filtlong/share/testdata/filtlong-smoke.sh`.
+
+The Dockerfile verifies the upstream source archive with SHA256:
+
+```text
+09b43a0c9e2c6b40cd29e3025de8ff39302c0b5eabbf660a47c9c26bdf9dd35e
+```
+
+</details>
+
+<details>
+<summary>Scope</summary>
+
+This app exposes the Filtlong CLI, including:
+
+- FASTQ long-read filtering by length, mean quality, and window quality
+- output limiting with `--target_bases` and `--keep_percent`
+- optional assembly reference scoring with `--assembly`
+- optional short-read reference scoring with `--short_1` and `--short_2`
+- read trimming and splitting with `--trim` and `--split`
+- unit suffixes for length-like arguments: `k`, `kb`, `m`, `mb`, `g`, `gb`
+
+This app does not bundle input reads, reference assemblies, short-read
+references, basecallers, aligners, plotting notebooks, QC dashboards, or
+downstream reports. It is a CLI runtime, not a long-read workflow.
+
+</details>
+
+<details>
+<summary>Runtime Boundaries</summary>
 
 No external database, network service, GPU, MPI runtime, or license server is
 required. Filtlong workflows that use `--assembly`, `--short_1`, or `--short_2`
@@ -145,7 +203,10 @@ The smoke test validates tiny offline FASTQ, gzip FASTQ, and FASTA-with-assembly
 paths. It does not replace scientific validation of production read filtering,
 reference choice, target coverage, or downstream assembly quality.
 
-## Platforms
+</details>
+
+<details>
+<summary>Platforms</summary>
 
 This TAFFISH app builds the Filtlong source natively for:
 
@@ -155,7 +216,10 @@ This TAFFISH app builds the Filtlong source natively for:
 The upstream project supports Linux and macOS source builds. The TAFFISH image
 publishes Linux container images only.
 
-## Testing
+</details>
+
+<details>
+<summary>Testing</summary>
 
 The smoke coverage checks:
 
@@ -167,7 +231,22 @@ The smoke coverage checks:
 - a small real workflow covering FASTQ quality/length filtering, gzip input,
   and FASTA input with an assembly reference
 
-## License And Citation
+</details>
+
+<details>
+<summary>Upstream Resources</summary>
+
+- Homepage and manual: <https://github.com/rrwick/Filtlong>
+- Packaged tag: <https://github.com/rrwick/Filtlong/tree/v0.3.1>
+- Source archive: <https://github.com/rrwick/Filtlong/archive/refs/tags/v0.3.1.tar.gz>
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-or-later.
 
 The TAFFISH wrapper metadata and documentation are distributed under
 `Apache-2.0`.
@@ -187,8 +266,6 @@ Ryan Wick. Filtlong: quality filtering tool for long reads.
 https://github.com/rrwick/Filtlong
 ```
 
-## Upstream Resources
+### Citing TAFFISH
 
-- Homepage and manual: <https://github.com/rrwick/Filtlong>
-- Packaged tag: <https://github.com/rrwick/Filtlong/tree/v0.3.1>
-- Source archive: <https://github.com/rrwick/Filtlong/archive/refs/tags/v0.3.1.tar.gz>
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
