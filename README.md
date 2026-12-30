@@ -8,6 +8,10 @@ Filtlong filters Nanopore and PacBio reads by length and quality.
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Filtlong 0.3.1 provides `filtlong` for filtering long reads by quality. It accepts plain or gzip-compressed FASTQ. FASTA input requires an external reference.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
